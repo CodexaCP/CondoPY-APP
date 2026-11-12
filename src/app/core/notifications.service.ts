@@ -52,6 +52,9 @@ export function resolveNotificationRoute(
   if (n.entityType === 'Announcement') {
     return { path: '/area-comun' };
   }
+  if (n.entityType === 'Vote') {
+    return n.entityId ? { path: `/area/votes?focus=${n.entityId}` } : { path: '/area/votes' };
+  }
   return null;
 }
 

@@ -1,0 +1,171 @@
+.seg-wrap {
+  padding: 1rem 1rem 0.5rem;
+}
+
+ion-segment {
+  --background: rgba(22, 92, 160, 0.06);
+  border-radius: 14px;
+  padding: 0.2rem;
+}
+
+ion-segment-button {
+  --border-radius: 12px;
+  --indicator-color: transparent;
+  --color: #6b7f92;
+  --color-checked: #fff;
+  min-height: 40px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+ion-segment-button.segment-button-checked::part(native) {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+ion-segment-button.segment-button-checked ion-label {
+  color: #fff !important;
+}
+
+.error-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  background: rgba(201, 77, 63, 0.08);
+  border: 1px solid rgba(201, 77, 63, 0.2);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  margin: 0 1rem 0.85rem;
+  color: #c94d3f;
+  font-size: 0.82rem;
+}
+
+.votes-list {
+  padding: 0.5rem 0 1rem;
+}
+
+.vote-card {
+  border-radius: 16px !important;
+  border: 2px solid transparent;
+}
+
+.vote-card.focused {
+  border-color: var(--brand-blue);
+}
+
+.vote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem 1rem;
+
+  strong {
+    font-size: 0.95rem;
+    color: var(--brand-ink);
+  }
+
+  p {
+    margin: 0.25rem 0 0.1rem;
+    color: var(--brand-ink);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  small {
+    color: var(--brand-muted);
+    font-size: 0.75rem;
+  }
+}
+
+.vote-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vote-building,
+.unit-title {
+  color: var(--brand-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 0.24rem 0.58rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-badge.open {
+  background: rgba(61, 125, 45, 0.12);
+  color: #3d7d2d;
+}
+
+.status-badge.closed {
+  background: rgba(22, 92, 160, 0.1);
+  color: var(--brand-blue);
+}
+
+.status-badge.cancelled {
+  background: rgba(180, 83, 9, 0.12);
+  color: #b45309;
+}
+
+.vote-body p.note {
+  color: var(--brand-muted);
+  font-size: 0.78rem;
+}
+
+.unit-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--brand-border);
+}
+
+.submit-btn {
+  --background: var(--brand-gradient);
+  --border-radius: 12px;
+  font-weight: 700;
+  height: 44px;
+}
+
+.result-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
+}
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--brand-ink);
+}
+
+.approved {
+  color: #3d7d2d;
+  font-weight: 800;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(22, 92, 160, 0.1);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--brand-blue);
+}

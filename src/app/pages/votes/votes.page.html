@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Votaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="seg-wrap">
+    <ion-segment [(ngModel)]="segment" mode="md">
+      <ion-segment-button value="open"><ion-label>Abiertas</ion-label></ion-segment-button>
+      <ion-segment-button value="finished"><ion-label>Finalizadas</ion-label></ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <div class="error-msg" *ngIf="error">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <div class="empty-state" *ngIf="loading">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando votaciones...</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && segment === 'open' && openVotes.length === 0">
+    <ion-icon name="checkbox-outline"></ion-icon>
+    <p>No hay votaciones abiertas en tu edificio.</p>
+  </div>
+  <div class="empty-state" *ngIf="!loading && segment === 'finished' && finishedVotes.length === 0">
+    <ion-icon name="checkbox-outline"></ion-icon>
+    <p>Todavía no hay votaciones finalizadas.</p>
+  </div>
+
+  <div class="votes-list" *ngIf="!loading">
+    <ion-card class="vote-card" *ngFor="let vote of (segment === 'open' ? openVotes : finishedVotes)"
+              [class.focused]="vote.id === focusId">
+      <div class="vote-body">
+        <div class="vote-top">
+          <strong>{{ vote.title }}</strong>
+          <span class="status-badge" [class.open]="vote.status === 'Open'"
+                [class.closed]="vote.status === 'Closed'"
+                [class.cancelled]="vote.status === 'Cancelled'">
+            {{ statusLabel(vote.status) }}
+          </span>
+        </div>
+        <span class="vote-building">{{ vote.buildingName }}</span>
+        <p *ngIf="vote.description">{{ vote.description }}</p>
+        <small>{{ dateLabel(vote) }}</small>
+        <p class="note" *ngIf="vote.isInformative">Consulta informativa: no reemplaza el voto formal de la asamblea.</p>
+
+        <ng-container *ngIf="vote.status === 'Open'">
+          <p class="participation">Participación: {{ vote.participatingUnits }} de {{ vote.totalUnits }} unidades</p>
+          <div class="unit-block" *ngFor="let unit of vote.myUnits">
+            <span class="unit-title">Unidad {{ unit.unitCode }}</span>
+            <ng-container *ngIf="unit.canVote; else cannotVote">
+              <ion-radio-group [(ngModel)]="selection[vote.id + ':' + unit.unitId]">
+                <ion-radio *ngFor="let option of vote.options" [value]="option.id" labelPlacement="end" justify="start">
+                  {{ option.label }}
+                </ion-radio>
+              </ion-radio-group>
+              <ion-button expand="block" class="submit-btn" (click)="confirmCast(vote, unit)"
+                          [disabled]="savingKey === vote.id + ':' + unit.unitId">
+                <ion-spinner *ngIf="savingKey === vote.id + ':' + unit.unitId" name="crescent" slot="start"></ion-spinner>
+                {{ unit.votedOptionId ? 'Cambiar voto' : 'Votar' }}
+              </ion-button>
+            </ng-container>
+            <ng-template #cannotVote>
+              <small>{{ unit.cannotVoteReason }}</small>
+              <small *ngIf="unit.votedOptionLabel">Voto registrado: {{ unit.votedOptionLabel }}</small>
+            </ng-template>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="vote.status === 'Closed' && vote.resultsVisible">
+          <div class="result-row" *ngFor="let option of vote.options">
+            <div class="result-head">
+              <span>{{ option.label }}</span>
+              <span class="approved" *ngIf="vote.approvedOptionId === option.id">Aprobada</span>
+            </div>
+            <small>{{ option.castCount }} votos · {{ option.percentage | number:'1.0-1' }} %</small>
+            <div class="bar"><div class="bar-fill" [style.width.%]="option.percentage"></div></div>
+          </div>
+          <p class="note" *ngIf="vote.isTie">Empate</p>
+          <p class="note" *ngIf="!vote.quorumReached">No se alcanzó el quórum</p>
+          <small class="my-vote" *ngFor="let unit of vote.myUnits">
+            Unidad {{ unit.unitCode }}: {{ unit.votedOptionLabel ?? 'no votó' }}
+          </small>
+        </ng-container>
+
+        <p class="note" *ngIf="vote.status === 'Cancelled'">Anulada: {{ vote.cancelReason }}</p>
+      </div>
+    </ion-card>
+  </div>
+</ion-content>

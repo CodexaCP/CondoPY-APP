@@ -215,6 +215,7 @@ export class DashboardPage implements OnInit, OnDestroy {
   goExpensas():   void { this.router.navigateByUrl('/area/account'); }
   goPagos():      void { this.router.navigateByUrl('/area/payments'); }
   goReclamos():   void { this.router.navigateByUrl('/area/claims'); }
+  goVotaciones(): void { this.router.navigateByUrl('/area/votes'); }
   goNotif():      void { this.router.navigateByUrl('/area/notifications'); }
   goComunicados():void { this.router.navigateByUrl('/area-comun'); }
   goAmenities():   void { this.router.navigateByUrl('/area/amenities'); }

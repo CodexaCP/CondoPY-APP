@@ -26,6 +26,10 @@ const routes: Routes = [
         loadChildren: () => import('../claims/claims.module').then(m => m.ClaimsPageModule)
       },
       {
+        path: 'votes',
+        loadChildren: () => import('../votes/votes.module').then(m => m.VotesPageModule)
+      },
+      {
         path: 'payments',
         loadChildren: () => import('../payments/payments.module').then(m => m.PaymentsPageModule)
       },
