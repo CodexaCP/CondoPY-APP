@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/manager/dashboard" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Comandos de voz</ion-title>
+  </ion-toolbar>
+  <ion-toolbar class="switcher-bar">
+    <app-building-switcher></app-building-switcher>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="voice-wrap">
+    <p class="voice-hint" *ngIf="!buildingId">Elegí un edificio.</p>
+
+    <div class="voice-input-row">
+      <ion-input
+        class="voice-input"
+        [(ngModel)]="text"
+        placeholder="Ej.: morosos con 3 meses de atraso"
+        (keyup.enter)="interpret()"></ion-input>
+      <ion-button size="small" (click)="interpret()" [disabled]="busy || !text.trim()">Enviar</ion-button>
+    </div>
+
+    <ion-button expand="block" fill="outline" (click)="listen()" [disabled]="listening || busy">
+      <ion-icon slot="start" name="mic-outline"></ion-icon>
+      {{ listening ? 'Escuchando…' : 'Dictar' }}
+    </ion-button>
+
+    <ul class="voice-examples">
+      <li>«crear período vacío»</li>
+      <li>«crear período igual al anterior»</li>
+      <li>«morosos con 3 meses de atraso»</li>
+    </ul>
+
+    <div class="voice-msg voice-error" *ngIf="error">{{ error }}</div>
+    <div class="voice-msg" *ngIf="info">{{ info }}</div>
+    <div class="voice-msg voice-ok" *ngIf="success">{{ success }}</div>
+
+    <div class="mgr-state" *ngIf="busy">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+
+    <ng-container *ngIf="delinquents">
+      <div class="voice-summary">
+        <strong>{{ summary }}</strong>
+        <span>{{ delinquents.length }} unidades · total {{ gs(total) }}</span>
+      </div>
+      <p class="voice-hint" *ngIf="delinquents.length === 0">No hay morosos con ese atraso.</p>
+      <ion-list *ngIf="delinquents.length > 0" lines="full">
+        <ion-item *ngFor="let r of delinquents">
+          <ion-label class="ion-text-wrap">
+            <h3>{{ r.unitCode }}<span *ngIf="!buildingId"> · {{ r.buildingName }}</span></h3>
+            <p>{{ r.ownerName || r.responsibleName }}<span *ngIf="r.ownerName ? r.ownerPhone : r.responsiblePhone"> · {{ r.ownerName ? r.ownerPhone : r.responsiblePhone }}</span></p>
+            <p>vencido desde {{ fmt(r.oldestDueDate) }} · {{ r.daysOverdue }} días · {{ r.overduePeriods }} períodos</p>
+          </ion-label>
+          <ion-note slot="end">{{ gs(r.totalBalance) }}</ion-note>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+  </div>
+</ion-content>
