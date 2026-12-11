@@ -14,7 +14,7 @@
     <ion-spinner name="crescent"></ion-spinner>
   </div>
 
-  <!-- ═════════ Elegir hasta qué comprobante pagar ═════════ -->
+  <!-- ═════════ Elegir hasta qué factura pagar ═════════ -->
   <ng-container *ngIf="view === 'choose'">
 
     <div *ngIf="error && !options" class="error-msg">
@@ -60,16 +60,16 @@
         </ion-list>
       </ng-container>
 
-      <!-- Comprobantes -->
-      <p class="section-label">¿Hasta qué comprobante querés pagar?</p>
+      <!-- Facturas -->
+      <p class="section-label">¿Hasta qué factura querés pagar?</p>
       <p class="section-hint">
-        Se paga del más antiguo al más nuevo, siempre comprobantes completos. Tocá <strong>«Pagar hasta aquí»</strong> en el último que quieras cubrir.
+        Se paga del más antiguo al más nuevo, siempre facturas completas. Tocá <strong>«Pagar hasta aquí»</strong> en el último que quieras cubrir.
       </p>
 
       <div *ngFor="let c of building.comprobantes" class="comp-row" [class.comp-covered]="isCovered(c)">
         <ion-icon [name]="isCovered(c) ? 'checkmark-circle' : 'ellipse-outline'" [color]="isCovered(c) ? 'success' : 'medium'"></ion-icon>
         <div class="comp-info">
-          <span class="comp-title">Comprobante {{ period(c.periodMonth, c.periodYear) }}</span>
+          <span class="comp-title">Factura {{ period(c.periodMonth, c.periodYear) }}</span>
           <span class="comp-sub">Unidad {{ c.unitCode }}</span>
         </div>
         <span class="comp-amount">{{ fmt(c.total) }}</span>

@@ -42,6 +42,10 @@ export function resolveNotificationRoute(
   if (n.entityType === 'ExpensePeriod' && n.entityId) {
     return { path: '/area/account', state: { expensePeriodId: n.entityId } };
   }
+  // Factura emitida al publicarse la liquidacion: se ve y descarga desde el estado de cuenta.
+  if (n.entityType === 'Invoice') {
+    return { path: '/area/account' };
+  }
   // Estado de mi reclamo, mi reserva de área común y comunicados nuevos.
   if (n.entityType === 'Claim') {
     return { path: '/area/claims' };

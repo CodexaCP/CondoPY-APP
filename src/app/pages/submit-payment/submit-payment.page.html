@@ -27,7 +27,7 @@
 
     <!-- Units section -->
     <p class="section-label">Mis unidades</p>
-    <p class="section-hint">El pago cubre comprobantes completos, del más antiguo al más nuevo, de todas tus unidades.</p>
+    <p class="section-hint">El pago cubre facturas completas, del más antiguo al más nuevo, de todas tus unidades.</p>
 
     <div class="unit-list">
       <div
@@ -81,16 +81,16 @@
       </ion-item>
     </ion-list>
 
-    <!-- Comprobantes pendientes: cada uno se paga completo -->
+    <!-- Facturas pendientes: cada una se paga completa -->
     <div class="alloc-preview" *ngIf="comprobantes.length > 0">
-      <p class="section-label" style="margin-top:0.75rem">Comprobantes pendientes</p>
-      <p class="section-hint">Cada comprobante se paga completo, del más antiguo al más nuevo. No se aceptan pagos parciales: tocá "Pagar hasta aquí" para completar el monto exacto.</p>
+      <p class="section-label" style="margin-top:0.75rem">Facturas pendientes</p>
+      <p class="section-hint">Cada factura se paga completa, del más antiguo al más nuevo. No se aceptan pagos parciales: tocá "Pagar hasta aquí" para completar el monto exacto.</p>
 
       <ng-container *ngFor="let c of comprobantes">
         <div class="alloc-row alloc-group-head" [class.alloc-covered]="c.covered" (click)="toggleComprobante(c.key)">
           <ion-icon [name]="c.covered ? 'checkmark-circle' : 'ellipse-outline'" [color]="c.covered ? 'success' : 'medium'"></ion-icon>
           <div class="alloc-info">
-            <span class="alloc-concept">Comprobante {{ c.period }}</span>
+            <span class="alloc-concept">Factura {{ c.period }}</span>
             <span class="alloc-sub">{{ c.unitCode }} · {{ c.lines.length }} {{ c.lines.length === 1 ? 'concepto' : 'conceptos' }}</span>
           </div>
           <span class="alloc-amount">{{ fmt(c.total) }}</span>
@@ -114,10 +114,10 @@
       </ng-container>
 
       <div class="alloc-leftover alloc-ok" *ngIf="coverage.exact">
-        El monto cubre <strong>{{ coverage.count }}</strong> {{ coverage.count === 1 ? 'comprobante completo' : 'comprobantes completos' }}.
+        El monto cubre <strong>{{ coverage.count }}</strong> {{ coverage.count === 1 ? 'factura completa' : 'facturas completas' }}.
       </div>
       <div class="alloc-leftover alloc-bad" *ngIf="declaredAmount && !coverage.exact">
-        El monto no coincide con comprobantes completos. Elegí un monto exacto con "Pagar hasta aquí".
+        El monto no coincide con facturas completas. Elegí un monto exacto con "Pagar hasta aquí".
       </div>
     </div>
 
