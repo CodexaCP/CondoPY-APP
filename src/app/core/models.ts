@@ -231,6 +231,7 @@ export type NotificationType =
   | 'InvoiceIssued'
   | 'InvoiceVoided'
   | 'CreditNoteApproved'
+  | 'CreditNoteVoided'
   | 'SettlementPendingPresidentReview'
   | 'SettlementRejectedByPresident'
   | 'SettlementApprovedByPresident'

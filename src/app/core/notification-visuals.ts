@@ -33,6 +33,7 @@ const VISUALS: Record<string, NotificationVisual> = {
   InvoiceIssued:            { icon: 'document-text-outline',     tone: 'info' },
   InvoiceVoided:            { icon: 'close-circle-outline',      tone: 'warn' },
   CreditNoteApproved:       { icon: 'receipt-outline',           tone: 'ok' },
+  CreditNoteVoided:         { icon: 'ban-outline',               tone: 'warn' },
   // Liquidación de expensas
   ExpensePeriodPublished:   { icon: 'receipt-outline',           tone: 'brand' },
   ExpensePeriodUnpublished: { icon: 'arrow-undo-outline',        tone: 'warn' },
