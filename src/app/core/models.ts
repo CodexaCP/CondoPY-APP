@@ -229,6 +229,7 @@ export type NotificationType =
   | 'ExpensePeriodPublished'
   | 'SettlementRejected'
   | 'InvoiceIssued'
+  | 'InvoiceVoided'
   | 'CreditNoteApproved'
   | 'SettlementPendingPresidentReview'
   | 'SettlementRejectedByPresident'

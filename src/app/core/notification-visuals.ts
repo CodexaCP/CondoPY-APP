@@ -31,6 +31,7 @@ const VISUALS: Record<string, NotificationVisual> = {
   LateFeeConfigChanged:     { icon: 'alert-circle-outline',      tone: 'plan' },
   // Facturas y notas de crédito
   InvoiceIssued:            { icon: 'document-text-outline',     tone: 'info' },
+  InvoiceVoided:            { icon: 'close-circle-outline',      tone: 'warn' },
   CreditNoteApproved:       { icon: 'receipt-outline',           tone: 'ok' },
   // Liquidación de expensas
   ExpensePeriodPublished:   { icon: 'receipt-outline',           tone: 'brand' },
